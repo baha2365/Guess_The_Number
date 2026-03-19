@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Guess Number Arena</title>
+
+<style>
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+}
+
+h1 {
+    font-size: 3em;
+    margin: 30px 0;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+#image_changer {
+  position: fixed;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+    margin-bottom: 30px;
+    top:150px;
+    left:150px;
+}
+
+#image_changer:hover {
+    transform: scale(1.05);
+}
+
+input {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    font-size: 1em;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #ff7e5f;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: #feb47b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+div {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    width: 300px;
+    max-width: 90%;
+}
+
+#log {
+position: fixed;
+right: 180px;
+bottom: 150px;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 10px;
+    height: 200px;
+    overflow-y: auto;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+div h3 {
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 500px) {
+    #image_changer {
+        width: 180px;
+    }
+    div {
+        width: 90%;
+        padding: 15px;
+    }
+    button, input {
+        font-size: 0.9em;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Guess The Number </h1>
+
+<h4 style="max-width: 500px; position:fixed; right: 150px; top:100px; font-size: 30px;;">The Jocker is torturing you all. If you want to get red of this place, you have to guess Jocker's hidden number. Only one person who finds the right number first, can get out of this place alive, others will be dead!</h4>
+
+<img id="image_changer" src="images/Screenshot 2026-03-16 031912.png" alt="sss">
+
+<!-- Login/Register -->
+<div id="authDiv">
+  <h3>Login / Register</h3>
+  <input id="usernameInput" placeholder="Username">
+  <input id="passwordInput" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <button onclick="register()">Register</button>
+</div>
+
+
+
+<div>
+
+<button onclick="createRoom()">Create Room</button>
+
+<input id="roomId" placeholder="Room ID">
+<button onclick="joinRoom()">Join Room</button>
+
+</div>
+
+<br>
+
+<div>
+
+<h3>Vote Level</h3>
+
+<button onclick="vote('easy')">Easy</button>
+<button onclick="vote('medium')">Medium</button>
+<button onclick="vote('hard')">Hard</button>
+
+</div>
+
+<br>
+
+<div>
+
+<h3>Guess Number</h3>
+
+<input id="numberInput" type="number">
+
+<button onclick="guess()">Guess</button>
+
+</div>
+
+<div id="log"></div>
+
+<script src="app.js"></script>
+<script src="numberGame.js"></script>
+
+
+</body>
+</html>
